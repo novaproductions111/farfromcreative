@@ -13,27 +13,30 @@ const SITE = {
 };
 
 const NAV = [
-  { href: "rentals.html",     label: "Rentals" },
-  { href: "gigs.html",        label: "Live" },
-  { href: "photography.html", label: "Photography" },
-  { href: "studio.html",      label: "Studio" },
+  { href: "/rentals",     label: "Rentals" },
+  { href: "/gigs",        label: "Live" },
+  { href: "/photography", label: "Photography" },
+  { href: "/studio",      label: "Studio" },
 ];
 
-const here = (location.pathname.split("/").pop() || "index.html");
+/* normalize a path or href to a bare slug so the current page matches
+   whether the URL is clean (/rentals), legacy (/rentals.html), or root (/) */
+const slug = (p) => p.replace(/^\//, "").replace(/\.html$/, "").replace(/\/$/, "");
+const here = slug(location.pathname);
 
 /* ---------- header ---------- */
 function renderHeader() {
   const mount = document.getElementById("site-header");
   if (!mount) return;
   const links = NAV.map((n) => {
-    const current = n.href === here ? ' aria-current="page"' : "";
+    const current = slug(n.href) === here ? ' aria-current="page"' : "";
     return `<li><a href="${n.href}"${current}>${n.label}</a></li>`;
   }).join("");
 
   mount.innerHTML = `
     <header class="site-header">
       <nav class="nav wrap" aria-label="Primary">
-        <a class="brand" href="index.html">
+        <a class="brand" href="/">
           <img src="assets/logo.jpg" alt="" />
           <span class="brand-name">FarFrom&nbsp;Creative&nbsp;Studios</span>
         </a>
@@ -78,7 +81,7 @@ function renderFooter() {
           <a class="footer-call" href="tel:+1${SITE.phone}">Call</a>
           <a href="${SITE.instagram}" target="_blank" rel="noopener">Instagram</a>
           <a href="mailto:${SITE.email}">Email</a>
-          <a href="#top">Back to top</a>
+          <a href="#top" data-scroll-top>Back to top</a>
         </div>
       </div>
     </footer>
@@ -117,6 +120,8 @@ function wireProjectForm() {
 
   // the footer button, nav "Contact", and every on-page "#contact" button open the form
   document.addEventListener("click", (e) => {
+    const topper = e.target.closest('[data-scroll-top]');
+    if (topper) { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     const opener = e.target.closest('[data-open-form], a[href="#contact"]');
     if (!opener) return;
     e.preventDefault();
