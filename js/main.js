@@ -37,7 +37,7 @@ function renderHeader() {
     <header class="site-header">
       <nav class="nav wrap" aria-label="Primary">
         <a class="brand" href="/">
-          <img src="assets/logo.jpg" alt="" />
+          <img src="/assets/logo.jpg" alt="" />
           <span class="brand-name">FarFrom&nbsp;Creative&nbsp;Studios</span>
         </a>
         <button class="nav-toggle" aria-label="Menu" aria-expanded="false">
